@@ -15,3 +15,4 @@ Route::resource('bahan-baku', BahanBakuController::class);
 Route::resource('produk', ProdukController::class);
 Route::resource('produksi', ProduksiController::class);
 Route::resource('penjualan', PenjualanController::class);
+Route::delete('/produksi/{id}', [ProduksiController::class, 'destroy'])->name('produksi.destroy');

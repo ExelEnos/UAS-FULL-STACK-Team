@@ -62,13 +62,7 @@
                     </div>
                 </div>
 
-                <!-- Petunjuk Langkah Proyek -->
-                <div class="card card-custom p-4">
-                    <h5>Selamat Datang di Proyek Pertama Kamu! 🚀</h5>
-                    <p class="text-muted">Struktur aplikasi LabaJajan berhasil terhubung ke MariaDB. Sekarang kamu bisa menavigasi menu menggunakan sidebar di sebelah kiri.</p>
-                    <div class="alert alert-info">
-                        <strong>Langkah Uji Coba:</strong> Masuk ke menu <strong>Bahan Baku</strong> di sebelah kiri untuk mulai memasukkan stok bahan makanan kamu!
-                    </div>
+              
                 </div>
             </div>
         </div>

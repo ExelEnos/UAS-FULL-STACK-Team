@@ -37,6 +37,10 @@
                         <div class="alert alert-success">{{ session('success') }}</div>
                     @endif
 
+                    @if(session('error'))
+                        <div class="alert alert-danger">{{ session('error') }}</div>
+                    @endif
+
                     <table class="table table-striped table-bordered align-middle">
                         <thead class="table-dark">
                             <tr>
@@ -45,6 +49,7 @@
                                 <th>Jumlah Diproduksi</th>
                                 <th>Total Modal Bahan</th>
                                 <th>HPP per Unit</th>
+                                <th class="text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -55,10 +60,17 @@
                                 <td>{{ $item->jumlah_produksi }} Pcs</td>
                                 <td>Rp {{ number_format($item->modal_total, 0, ',', '.') }}</td>
                                 <td class="text-primary fw-bold">Rp {{ number_format($item->hpp_per_unit, 0, ',', '.') }}</td>
+                                <td class="text-center">
+                                    <form action="{{ route('produksi.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus catatan produksi ini? Stok bahan baku akan dikembalikan dan stok produk akan dikurangi.');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                    </form>
+                                </td>
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="5" class="text-center text-muted py-3">Belum ada riwayat produksi harian.</td>
+                                <td colspan="6" class="text-center text-muted py-3">Belum ada riwayat produksi harian.</td>
                             </tr>
                             @endforelse
                         </tbody>

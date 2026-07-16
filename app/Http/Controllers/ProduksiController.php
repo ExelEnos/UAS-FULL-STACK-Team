@@ -95,4 +95,46 @@ class ProduksiController extends Controller
             return redirect()->back()->with('error', 'Terjadi kesalahan sistem: ' . $e->getMessage());
         }
     }
+
+    public function destroy($id)
+    {
+        DB::beginTransaction();
+        try {
+            // 1. Cari data produksi beserta detail bahan bakunya
+            $produksi = Produksi::with('produk')->findOrFail($id);
+            $detailBahan = ProduksiBahan::where('produksi_id', $id)->get();
+
+            // 2. Kembalikan stok bahan baku yang pernah dipakai
+            foreach ($detailBahan as $detail) {
+                $bahan = BahanBaku::find($detail->bahan_baku_id);
+                if ($bahan) {
+                    $bahan->stok += $detail->jumlah_pakai;
+                    $bahan->save();
+                }
+            }
+
+            // 3. Kurangi kembali stok produk jajanan yang sempat bertambah
+            $produk = Produk::find($produksi->produk_id);
+            if ($produk) {
+                $produk->stok -= $produksi->jumlah_produksi;
+                // Opsional: Jika stok menjadi kurang dari 0 akibat penghapusan ini, Anda bisa batasi di angka 0
+                if ($produk->stok < 0) {
+                    $produk->stok = 0;
+                }
+                $produk->save();
+            }
+
+            // 4. Hapus data detail di produksi_bahan terlebih dahulu (karena foreign key)
+            ProduksiBahan::where('produksi_id', $id)->delete();
+
+            // 5. Hapus data utama di tabel produksi
+            $produksi->delete();
+
+            DB::commit();
+            return redirect()->route('produksi.index')->with('success', 'Data produksi berhasil dihapus, stok bahan baku dikembalikan, dan stok produk dikurangi.');
+        } catch (\Exception $e) {
+            DB::rollback();
+            return redirect()->route('produksi.index')->with('error', 'Gagal menghapus data produksi: ' . $e->getMessage());
+        }
+    }
 }
