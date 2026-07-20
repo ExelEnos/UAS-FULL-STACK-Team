@@ -8,11 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('bahan_baku', function (Blueprint $table) {
+        Schema::create('bahan_bakus', function (Blueprint $table) {
             $table->id();
             $table->string('nama_bahan');
-            $table->integer('stok')->default(0);
-            $table->string('satuan'); // misal: gram, pcs, ml
+            $table->decimal('stok', 10, 2)->default(0.00);
+            $table->string('satuan', 50); // Contoh: gram, pcs, bungkus
             $table->decimal('harga_beli', 15, 2);
             $table->timestamps();
         });
@@ -20,6 +20,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('bahan_baku');
+        Schema::dropIfExists('bahan_bakus');
     }
 };

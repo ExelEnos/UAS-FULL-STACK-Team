@@ -24,6 +24,7 @@
                 <a href="/produk" class="mx-2 mb-2">🍕 Produk</a>
                 <a href="/produksi" class="bg-primary text-white rounded mx-2 mb-2">🛠️ Produksi HPP</a>
                 <a href="/penjualan" class="mx-2 mb-2">💰 Catat Penjualan</a>
+                <a href="/biaya-operasional" class="mx-2 mb-2">💸 Biaya Operasional</a>
             </div>
 
             <div class="col-md-10 p-5">
@@ -41,6 +42,33 @@
                         <div class="alert alert-danger">{{ session('error') }}</div>
                     @endif
 
+                    <!-- Ringkasan PER PRODUK (bukan global) -->
+                    @forelse($ringkasanProduk as $r)
+                    <div class="border rounded p-3 mb-3 bg-light">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <strong class="fs-6">{{ $r->nama }}</strong>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Diproduksi</small>
+                                <span class="d-block fw-bold">{{ $r->total_produksi }} pcs</span>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Terjual</small>
+                                <span class="d-block fw-bold">{{ $r->total_terjual }} pcs</span>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Stok Saat Ini</small>
+                                <span class="d-block fw-bold @if($r->stok > 0) text-success @else text-secondary @endif">
+                                    {{ $r->stok }} pcs
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="alert alert-info">Belum ada data produksi.</div>
+                    @endforelse
+
                     <table class="table table-striped table-bordered align-middle">
                         <thead class="table-dark">
                             <tr>
@@ -55,10 +83,10 @@
                         <tbody>
                             @forelse($produksi as $item)
                             <tr>
-                                <td>{{ \Carbon\Carbon::parse($item->tanggal_produksi)->format('d M Y') }}</td>
+                                <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d M Y') }}</td>
                                 <td class="fw-semibold">{{ $item->produk->nama_produk ?? 'Produk Dihapus' }}</td>
-                                <td>{{ $item->jumlah_produksi }} Pcs</td>
-                                <td>Rp {{ number_format($item->modal_total, 0, ',', '.') }}</td>
+                                <td>{{ $item->jumlah_diproduksi }} Pcs</td>
+                                <td>Rp {{ number_format($item->total_modal_bahan, 0, ',', '.') }}</td>
                                 <td class="text-primary fw-bold">Rp {{ number_format($item->hpp_per_unit, 0, ',', '.') }}</td>
                                 <td class="text-center">
                                     <form action="{{ route('produksi.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus catatan produksi ini? Stok bahan baku akan dikembalikan dan stok produk akan dikurangi.');">

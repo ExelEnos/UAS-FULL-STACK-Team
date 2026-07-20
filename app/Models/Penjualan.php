@@ -9,16 +9,21 @@ class Penjualan extends Model
 {
     use HasFactory;
 
-    // Memaksa Laravel menggunakan nama tabel non-plural
-    protected $table = 'penjualan';
+    protected $table = 'penjualans';
 
     protected $fillable = [
         'produk_id',
-        'jumlah',
-        'harga_jual_saat_itu',
+        'tanggal_transaksi',
+        'jumlah_terjual',
+        'harga_satuan',
         'hpp_saat_itu',
-        'total_harga',
-        'tanggal_penjualan'
+        'total_pendapatan'
+    ];
+
+    protected $casts = [
+        'harga_satuan' => 'decimal:2',
+        'hpp_saat_itu' => 'decimal:2',
+        'total_pendapatan' => 'decimal:2',
     ];
 
     public function produk()

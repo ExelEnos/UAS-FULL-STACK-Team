@@ -68,14 +68,17 @@
                                     <td>{{ $bahan->satuan }}</td>
                                     <td>Rp {{ number_format($bahan->harga_beli, 0, ',', '.') }}</td>
                                     <td>
-                                        <form action="{{ route('bahan-baku.destroy', $bahan->id) }}" method="POST" onsubmit="return confirm('Hapus bahan ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                                        </form>
+                                        <div class="btn-group btn-group-sm">
+                                            <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editBahan{{ $bahan->id }}">Edit</button>
+                                            <form action="{{ route('bahan-baku.destroy', $bahan->id) }}" method="POST" onsubmit="return confirm('Hapus bahan ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger">Hapus</button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
-                                @endforeach
+                            @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -83,5 +86,47 @@
             </div>
         </div>
     </div>
+
+    @foreach($bahanBaku as $bahan)
+    <!-- Modal Edit Bahan -->
+    <div class="modal fade" id="editBahan{{ $bahan->id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ route('bahan-baku.update', $bahan->id) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Bahan Baku</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Bahan</label>
+                            <input type="text" name="nama_bahan" class="form-control" value="{{ $bahan->nama_bahan }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Stok</label>
+                            <input type="number" name="stok" class="form-control" value="{{ $bahan->stok }}" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Satuan</label>
+                            <input type="text" name="satuan" class="form-control" value="{{ $bahan->satuan }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Harga Beli (Rp)</label>
+                            <input type="number" name="harga_beli" class="form-control" value="{{ $bahan->harga_beli }}" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @endforeach
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ class Produk extends Model
 {
     use HasFactory;
 
-    protected $table = 'produk';
+    protected $table = 'produks';
 
     protected $fillable = [
         'nama_produk',
@@ -17,4 +17,19 @@ class Produk extends Model
         'hpp',
         'stok'
     ];
+
+    protected $casts = [
+        'harga_jual' => 'decimal:2',
+        'hpp' => 'decimal:2',
+    ];
+
+    public function produksis()
+    {
+        return $this->hasMany(Produksi::class, 'produk_id');
+    }
+
+    public function penjualans()
+    {
+        return $this->hasMany(Penjualan::class, 'produk_id');
+    }
 }

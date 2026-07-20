@@ -25,6 +25,7 @@
                 <a href="/produk" class="bg-primary text-white rounded mx-2 mb-2">🍕 Produk</a>
                 <a href="/produksi" class="mx-2 mb-2">🛠️ Produksi HPP</a>
                 <a href="/penjualan" class="mx-2 mb-2">💰 Catat Penjualan</a>
+                <a href="/biaya-operasional" class="mx-2 mb-2">💸 Biaya Operasional</a>
             </div>
 
             <!-- Konten Utama -->
@@ -61,7 +62,7 @@
                                     <tr>
                                         <th>Nama Jajanan</th>
                                         <th>Harga Jual</th>
-                                        <th>HPP per Unit</th>
+                                        <th>HPP/Unit</th>
                                         <th>Sisa Stok</th>
                                         <th>Aksi</th>
                                     </tr>
@@ -78,13 +79,46 @@
                                             </span>
                                         </td>
                                         <td>
-                                            <form action="{{ route('produk.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus produk ini?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                                            </form>
+                                            <div class="btn-group btn-group-sm">
+                                                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editProduk{{ $item->id }}">Edit</button>
+                                                <form action="{{ route('produk.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus produk ini?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger">Hapus</button>
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
+
+                                    <!-- Modal Edit Produk -->
+                                    <div class="modal fade" id="editProduk{{ $item->id }}" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <form action="{{ route('produk.update', $item->id) }}" method="POST">
+                                                @csrf
+                                                @method('PUT')
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">Edit Produk</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Nama Jajanan</label>
+                                                            <input type="text" name="nama_produk" class="form-control" value="{{ $item->nama_produk }}" required>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Harga Jual per Pcs (Rp)</label>
+                                                            <input type="number" name="harga_jual" class="form-control" value="{{ $item->harga_jual }}" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
                                     @empty
                                     <tr>
                                         <td colspan="5" class="text-center text-muted py-3">Belum ada varian jajanan. Yuk daftarkan produk pertamamu!</td>
@@ -98,5 +132,39 @@
             </div>
         </div>
     </div>
+
+    @foreach($produk as $item)
+    <!-- Modal Edit Produk -->
+    <div class="modal fade" id="editProduk{{ $item->id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ route('produk.update', $item->id) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Produk</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Jajanan</label>
+                            <input type="text" name="nama_produk" class="form-control" value="{{ $item->nama_produk }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Harga Jual per Pcs (Rp)</label>
+                            <input type="number" name="harga_jual" class="form-control" value="{{ $item->harga_jual }}" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @endforeach
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

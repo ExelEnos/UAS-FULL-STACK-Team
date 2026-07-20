@@ -24,6 +24,7 @@
                 <a href="/produk" class="mx-2 mb-2">🍕 Produk</a>
                 <a href="/produksi" class="bg-primary text-white rounded mx-2 mb-2">🛠️ Produksi HPP</a>
                 <a href="/penjualan" class="mx-2 mb-2">💰 Catat Penjualan</a>
+                <a href="/biaya-operasional" class="mx-2 mb-2">💸 Biaya Operasional</a>
             </div>
 
             <div class="col-md-10 p-5">
@@ -33,6 +34,35 @@
                     @if(session('error'))
                         <div class="alert alert-danger">{{ session('error') }}</div>
                     @endif
+
+                    <!-- Ringkasan Penjualan sebagai Acuan Produksi -->
+                    <div class="alert alert-info border-start border-4 border-info d-flex align-items-center gap-3 mb-4 py-3">
+                        <div class="fs-1">📊</div>
+                        <div>
+                            <strong class="d-block mb-1">Acuan Produksi — 30 Hari Terakhir</strong>
+                            <div class="row g-2 small">
+                                @php
+                                    $produkPertama = $produk->first();
+                                @endphp
+                                @foreach($produk as $p)
+                                    @php
+                                        $data = $penjualan30Hari->get($p->id);
+                                        $terjual = $data ? $data->total_terjual : 0;
+                                        $transaksi = $data ? $data->kali_transaksi : 0;
+                                        $ratarata = $transaksi > 0 ? round($terjual / $transaksi) : 0;
+                                    @endphp
+                                    <div class="col-sm-4 mb-1">
+                                        <span class="fw-semibold">{{ $p->nama_produk }}</span><br>
+                                        Terjual: <strong>{{ $terjual }} pcs</strong> ({{ $transaksi }}x transaksi)
+                                        @if($transaksi > 0)
+                                            <br><span class="text-muted">~{{ $ratarata }} pcs/transaksi</span>
+                                        @endif
+                                        <br>Stok saat ini: <span class="badge bg-{{ $p->stok > 0 ? 'success' : 'secondary' }}">{{ $p->stok }} pcs</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
 
                     <form action="{{ route('produksi.store') }}" method="POST">
                         @csrf
@@ -48,11 +78,11 @@
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">Hasil Produksi (Pcs)</label>
-                                <input type="number" name="jumlah_produksi" class="form-control" placeholder="Misal: 50" required>
+                                <input type="number" name="jumlah_diproduksi" class="form-control" placeholder="Misal: 50" required>
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">Tanggal</label>
-                                <input type="date" name="tanggal_produksi" class="form-control" value="{{ date('Y-m-d') }}" required>
+                                <input type="date" name="tanggal" class="form-control" value="{{ date('Y-m-d') }}" required>
                             </div>
                         </div>
 
@@ -90,7 +120,7 @@
                                         </td>
                                         <td>
                                             <div class="input-group input-group-sm">
-                                                <input type="number" name="jumlah_pakai[{{ $index }}]" class="form-control" placeholder="0" min="0" value="0">
+                                                <input type="number" name="jumlah_digunakan[{{ $index }}]" class="form-control" placeholder="0" min="0" value="0">
                                                 <span class="input-group-text">{{ $bahan->satuan }}</span>
                                             </div>
                                         </td>

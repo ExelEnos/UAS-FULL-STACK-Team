@@ -25,6 +25,7 @@
                 <a href="/produk" class="mx-2 mb-2">🍕 Produk</a>
                 <a href="/produksi" class="mx-2 mb-2">🛠️ Produksi HPP</a>
                 <a href="/penjualan" class="bg-primary text-white rounded mx-2 mb-2">💰 Catat Penjualan</a>
+                <a href="/biaya-operasional" class="mx-2 mb-2">💸 Biaya Operasional</a>
             </div>
 
             <!-- Konten Utama -->
@@ -52,11 +53,11 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Jumlah Terjual (Pcs)</label>
-                                    <input type="number" name="jumlah" class="form-control" placeholder="Contoh: 5" required>
+                                    <input type="number" name="jumlah_terjual" class="form-control" placeholder="Contoh: 5" required>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Tanggal Transaksi</label>
-                                    <input type="date" name="tanggal_penjualan" class="form-control" value="{{ date('Y-m-d') }}" required>
+                                    <input type="date" name="tanggal_transaksi" class="form-control" value="{{ date('Y-m-d') }}" required>
                                 </div>
                                 <button type="submit" class="btn btn-success w-100">Catat Penjualan</button>
                             </form>
@@ -86,11 +87,11 @@
                                 <tbody>
                                     @forelse($penjualan as $transaksi)
                                     <tr>
-                                        <td>{{ \Carbon\Carbon::parse($transaksi->tanggal_penjualan)->format('d M Y') }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($transaksi->tanggal_transaksi)->format('d M Y') }}</td>
                                         <td class="fw-semibold">{{ $transaksi->produk->nama_produk ?? 'Produk Dihapus' }}</td>
-                                        <td>{{ $transaksi->jumlah }} Pcs</td>
-                                        <td>Rp {{ number_format($transaksi->harga_jual_saat_itu, 0, ',', '.') }}</td>
-                                        <td class="text-success fw-bold">Rp {{ number_format($transaksi->total_harga, 0, ',', '.') }}</td>
+                                        <td>{{ $transaksi->jumlah_terjual }} Pcs</td>
+                                        <td>Rp {{ number_format($transaksi->harga_satuan, 0, ',', '.') }}</td>
+                                        <td class="text-success fw-bold">Rp {{ number_format($transaksi->total_pendapatan, 0, ',', '.') }}</td>
                                         <td>
                                             <form action="{{ route('penjualan.destroy', $transaksi->id) }}" method="POST" onsubmit="return confirm('Batalkan transaksi ini?')">
                                                 @csrf

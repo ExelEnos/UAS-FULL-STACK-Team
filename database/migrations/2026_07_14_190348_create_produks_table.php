@@ -8,18 +8,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('produk', function (Blueprint $table) {
+        Schema::create('produks', function (Blueprint $table) {
             $table->id();
             $table->string('nama_produk');
-            $table->decimal('harga_jual', 15, 2);
-            $table->decimal('hpp', 15, 2)->default(0); // Harga Pokok Penjualan
             $table->integer('stok')->default(0);
+            $table->decimal('harga_jual', 15, 2)->default(0.00);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('produk');
+        Schema::dropIfExists('produks');
     }
 };

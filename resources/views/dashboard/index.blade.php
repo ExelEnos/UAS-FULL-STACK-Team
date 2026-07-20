@@ -25,8 +25,8 @@
                 <a href="/produk" class="mx-2 mb-2">🍕 Produk</a>
                 <a href="/produksi" class="mx-2 mb-2">🛠️ Produksi HPP</a>
                 <a href="/penjualan" class="mx-2 mb-2">💰 Catat Penjualan</a>
+                <a href="/biaya-operasional" class="mx-2 mb-2">💸 Biaya Operasional</a>
             </div>
-
             <!-- Konten Utama -->
             <div class="col-md-10 p-5">
                 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -36,34 +36,48 @@
                 
                 <!-- Baris Kartu Informasi -->
                 <div class="row g-4 mb-4">
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="card card-custom bg-white p-4">
                             <h6 class="text-muted">Total Varian Bahan</h6>
                             <h3>{{ $totalBahan }} Jenis</h3>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="card card-custom bg-white p-4">
                             <h6 class="text-muted">Total Varian Produk</h6>
                             <h3>{{ $totalProduk }} Menu</h3>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="card card-custom bg-success text-white p-4">
-                            <h6>Total Omzet (Penjualan)</h6>
+                            <h6>Omzet (Penjualan)</h6>
                             <h3>Rp {{ number_format($omzet, 0, ',', '.') }}</h3>
+                            <small class="text-white-50">HPP Terjual: Rp {{ number_format($hppTerjual, 0, ',', '.') }}</small>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="card card-custom bg-primary text-white p-4">
-                            <h6>Estimasi Laba Kotor</h6>
+                    <div class="col-md-4">
+                        <div class="card card-custom bg-warning text-dark p-4">
+                            <h6>Laba Kotor</h6>
                             <h3>Rp {{ number_format($labaKotor, 0, ',', '.') }}</h3>
+                            <small>Omzet - HPP</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-custom bg-danger text-white p-4">
+                            <h6>Biaya Operasional</h6>
+                            <h3>Rp {{ number_format($totalBiaya, 0, ',', '.') }}</h3>
+                            <small class="text-white-50">Pengeluaran bulan ini</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-custom bg-primary text-white p-4">
+                            <h6>Laba Bersih</h6>
+                            <h3>Rp {{ number_format($labaBersih, 0, ',', '.') }}</h3>
+                            <small class="text-white-50">Laba Kotor - Biaya</small>
                         </div>
                     </div>
                 </div>
 
-              
-                </div>
             </div>
         </div>
     </div>

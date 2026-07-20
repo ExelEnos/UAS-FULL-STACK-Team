@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\BahanBaku;
+use App\Models\ProduksiBahan;
 use Illuminate\Http\Request;
 
 class BahanBakuController extends Controller
 {
     public function index()
     {
-        $bahanBaku = BahanBaku::all();
+        $bahanBaku = BahanBaku::withCount('produksiBahans')->get();
         return view('bahan_baku.index', compact('bahanBaku'));
     }
 
@@ -42,7 +43,13 @@ class BahanBakuController extends Controller
 
     public function destroy($id)
     {
-        $bahan = BahanBaku::findOrFail($id);
+        $bahan = BahanBaku::withCount('produksiBahans')->findOrFail($id);
+
+        if ($bahan->produksi_bahans_count > 0) {
+            return redirect()->route('bahan-baku.index')
+                ->with('error', "Tidak bisa menghapus \"{$bahan->nama_bahan}\" karena sudah digunakan di {$bahan->produksi_bahans_count} produksi. Hapus data produksi terkait terlebih dahulu.");
+        }
+
         $bahan->delete();
         return redirect()->route('bahan-baku.index')->with('success', 'Bahan baku berhasil dihapus.');
     }

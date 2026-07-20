@@ -5,21 +5,38 @@ namespace App\Http\Controllers;
 use App\Models\BahanBaku;
 use App\Models\Produk;
 use App\Models\Penjualan;
-use Illuminate\Http\Request;
+use App\Models\BiayaOperasional;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        // Mengambil ringkasan data untuk ditampilkan di dashboard
         $totalBahan = BahanBaku::count();
         $totalProduk = Produk::count();
-        
-        // Asumsi nilai default jika data transaksi penjualan belum diisi
-        $omzet = Penjualan::sum('total_harga') ?? 0;
-        $totalHpp = Penjualan::sum('hpp_saat_itu') ?? 0;
-        $labaKotor = $omzet - $totalHpp;
-        
-        return view('dashboard.index', compact('totalBahan', 'totalProduk', 'omzet', 'labaKotor'));
+
+        // OMZET = Total pendapatan kotor dari penjualan
+        $omzet = Penjualan::sum('total_pendapatan') ?? 0;
+
+        // HPP Terjual = Total modal bahan dari barang yang laku
+        $hppTerjual = Penjualan::sum('hpp_saat_itu') ?? 0;
+
+        // LABA KOTOR = Omzet - HPP barang terjual
+        $labaKotor = $omzet - $hppTerjual;
+
+        // BIAYA OPERASIONAL = Total pengeluaran operasional
+        $totalBiaya = BiayaOperasional::sum('jumlah_biaya') ?? 0;
+
+        // LABA BERSIH = Laba Kotor - Biaya Operasional
+        $labaBersih = $labaKotor - $totalBiaya;
+
+        return view('dashboard.index', compact(
+            'totalBahan',
+            'totalProduk',
+            'omzet',
+            'hppTerjual',
+            'labaKotor',
+            'totalBiaya',
+            'labaBersih'
+        ));
     }
 }

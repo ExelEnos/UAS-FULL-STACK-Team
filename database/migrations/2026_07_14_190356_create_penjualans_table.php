@@ -8,20 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('penjualan', function (Blueprint $table) {
+        Schema::create('penjualans', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('produk_id');
-            $table->integer('jumlah');
-            $table->decimal('harga_jual_saat_itu', 15, 2);
-            $table->decimal('hpp_saat_itu', 15, 2);
-            $table->decimal('total_harga', 15, 2);
-            $table->date('tanggal_penjualan');
+            $table->date('tanggal_transaksi');
+            $table->integer('jumlah_terjual');
+            $table->decimal('harga_satuan', 15, 2);
+            $table->decimal('total_pendapatan', 15, 2);
             $table->timestamps();
+
+            $table->foreign('produk_id')->references('id')->on('produks')->onDelete('cascade');
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('penjualan');
+        Schema::dropIfExists('penjualans');
     }
 };
